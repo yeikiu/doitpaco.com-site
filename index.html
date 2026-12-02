@@ -463,9 +463,57 @@
         <div class="uback"><span class="spin"></span><span data-i18n="u3.back">Restarted. Picking up where I left off.</span></div>
       </div></div>
     </div>
+    <div class="brow urow">
+      <div class="btxt"><div class="n">04</div><h3 data-i18n="u4.title">The same canvas, wherever you are</h3><p data-i18n="u4.text">PACO shows its work on a screen of its own: a briefing when you get back to your desk, a live widget it codes itself while you work and, in the car, that same canvas turns into a map that talks to you. No extra app.</p><span class="try" data-i18n="u4.try">“Paco, put the route on the projector”</span></div>
+      <div class="clip ustage pj4"><div class="pj4-frame">
+        <div class="pj4-clip">
+          <img class="on" data-pj="cap1b_bienvenida_sola" alt="" decoding="async">
+          <img data-pj="cap2b_html_vivo_solo" alt="" decoding="async">
+          <img data-pj="cap3_movil_gps" alt="" decoding="async">
+        </div>
+        <span class="pj4-label" data-i18n="u4.l0">08:47 · Welcome back</span>
+      </div>
+      <div class="pj4-dots"><b class="on"></b><b></b><b></b></div></div>
+    </div>
   </div>
 </div></section>
 
+<style>
+.pj4{padding:16px 0 30px;container-type:size}
+.pj4-frame{position:absolute;top:18px;bottom:36px;left:50%;transform:translateX(-50%);aspect-ratio:var(--ar,1.342);border-radius:var(--rad,12px);background:#05080c;
+  border:1px solid rgba(246,243,255,.16);box-shadow:0 24px 70px -24px rgba(0,0,0,.85),0 0 60px -18px var(--a-line);
+  transition:aspect-ratio .9s cubic-bezier(.65,0,.35,1),border-radius .9s}
+.pj4-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.pj4-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.4s}
+.pj4-clip img.on{opacity:1;transform:none}
+/* el móvil: margen de barra de estado para que el radio del marco no muerda la barra de arriba */
+.pj4-clip img:nth-child(3){top:18px;height:calc(100% - 18px)}
+.pj4-label{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--a);color:#1a0f0b;box-shadow:0 8px 24px -6px var(--a)}
+.pj4-dots{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);display:flex;gap:7px}
+.pj4-dots b{width:7px;height:7px;border-radius:50%;background:var(--gl);transition:.4s}
+.pj4-dots b.on{background:var(--a);width:20px;border-radius:4px}
+@media (min-width:861px){.brainbox.w6{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:center}
+.brainbox.w6 h3{grid-column:1}.brainbox.w6>p:not(.note){grid-column:1}.brainbox.w6 .note{grid-column:2;grid-row:1/span 2;margin:0;font-size:19px}}
+@media (max-width:860px){.clip.pj4{aspect-ratio:4/3}}
+</style>
+<script>
+// Fila 04 de Solo PACO: el marco pasa de ventana a widget y a móvil; cada idioma carga sus capturas.
+(function(){
+  var st=document.querySelector('.pj4'); if(!st) return;
+  var f=st.querySelector('.pj4-frame'), im=st.querySelectorAll('img'), d=st.querySelectorAll('.pj4-dots b'), lb=st.querySelector('.pj4-label'),
+      AR=[1.342,1.342,.45], RAD=['12px','12px','28px'], i=0;
+  function lang(){ return (document.documentElement.lang||'en').slice(0,2)==='es'?'es':'en'; }
+  function set(n){ i=n; f.style.setProperty('--ar',AR[n]); f.style.setProperty('--rad',RAD[n]);
+    im.forEach(function(e,k){e.classList.toggle('on',k===n)}); d.forEach(function(e,k){e.classList.toggle('on',k===n)});
+    var t=((window.PACO_I18N||{})[lang()]||{})['u4.l'+n]; if(t) lb.textContent=t; }
+  document.addEventListener('DOMContentLoaded',function(){
+    var sfx=lang()==='es'?'_es':'';
+    im.forEach(function(e){ e.src='assets/proyector/'+e.getAttribute('data-pj')+sfx+'.webp'; });
+  });
+  setInterval(function(){ set((i+1)%3) },3600);
+})();
+</script>
 <section id="features"><div class="wrap">
   <div class="center"><h2 data-i18n="features.title">What PACO does</h2><p class="lead" data-i18n="features.sub">What it already does today.</p></div>
   <div class="bento">
@@ -474,8 +522,7 @@
     <div class="tile w2"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path pathLength="1" d="M14 23h11a2 2 0 0 0 2-2v-8"/><path pathLength="1" d="M22 13l5 3"/></svg></div><h3 data-i18n="f3.title">WhatsApp, Gmail and Calendar</h3><p data-i18n="f3.text">Reads and writes your messages, searches and drafts emails, adds and reschedules appointments. With your account, whenever you want.</p></div>
     <div class="tile w2"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 3h12a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path pathLength="1" d="M14 25.5h4"/><circle class="dot" cx="16" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle class="ring" cx="16" cy="14" r="5"/></svg></div><h3 data-i18n="f4.title">Your Android phone</h3><p data-i18n="f4.text">Over cable or Wi-Fi: it taps, types, opens apps, calls from your SIM, uses the WhatsApp app and reads your notifications. Only if you give it access.</p></div>
     <div class="tile w2"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24z"/><path pathLength="1" d="M16 9v7l4.5 3"/><circle class="dot" cx="25" cy="7" r="2" fill="currentColor" stroke="none"/></svg></div><h3 data-i18n="f5.title">Remembers and keeps watch</h3><p data-i18n="f5.text">Keeps what you ask it to, sets reminders and reacts when something happens: when you're back at the PC or a WhatsApp comes in.</p></div>
-    <div class="tile w3"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 9h16"/><path pathLength="1" d="M4 16h20"/><path pathLength="1" d="M4 23h12"/><circle cx="26" cy="9" r="1.8" fill="currentColor" stroke="none"/><circle class="dot" cx="28" cy="16" r="1.8" fill="currentColor" stroke="none"/><circle cx="20" cy="23" r="1.8" fill="currentColor" stroke="none" opacity=".45"/></svg></div><h3 data-i18n="f6.title">Everything in sight</h3><p data-i18n="f6.text">A panel on your PC and your phone showing what it's doing, what's scheduled and how each task is going.</p></div>
-    <div class="tile w3 hot brainbox"><h3 data-i18n="brain.title">With the AI you already pay for</h3><p data-i18n="brain.text">Your Claude or ChatGPT account, your own API key (Anthropic, OpenAI, GLM…) or local models. Nothing bundled, nothing resold: the code is free for personal use and you pay your AI provider directly.</p><p class="note" data-i18n="brain.local">Your memory, reminders and connections are stored on your PC, not on a server of ours.</p></div>
+    <div class="tile w6 hot brainbox"><h3 data-i18n="brain.title">With the AI you already pay for</h3><p data-i18n="brain.text">Your Claude or ChatGPT account, your own API key (Anthropic, OpenAI, GLM…) or local models. Nothing bundled, nothing resold: the code is free for personal use and you pay your AI provider directly.</p><p class="note" data-i18n="brain.local">Your memory, reminders and connections are stored on your PC, not on a server of ours.</p></div>
     <div class="tile w6 hot t3d" id="sala3d"><div class="t3d-txt"><h3 data-i18n="b3.title">A 3D space for every topic</h3><p data-i18n="b3.text">For each matter it builds you a virtual room: the trip, the renovation, your yoga routine. It stays saved, and you can reopen it whenever you want with everything where you left it.</p><span class="try" data-i18n="b3.try">“Paco, open my yoga room”</span></div><div class="clip" data-src="assets/video/clip-3d.mp4">
         <div class="mk room"><div class="tabs" data-i18n-list="m3.rooms"><template><span></span></template></div>
           <div class="floor"></div><div class="obj o1"></div><div class="obj o2"></div><div class="obj o3"></div>
