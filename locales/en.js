@@ -57,7 +57,7 @@ window.PACO_I18N.en = {
   "u4.text": "PACO shows its work on a screen of its own: a briefing when you get back to your desk, a live widget it codes itself while you work and, in the car, that same canvas turns into a map that talks to you. No extra app.",
   "u4.try": "“Paco, put the route on the projector”",
   "u4.l0": "08:47 · Welcome back",
-  "u4.l1": "11:20 · Agents, live",
+  "u4.l1": "11:20 · Agents live",
   "u4.l2": "18:31 · Hands-free GPS",
   "u3.try": "“Paco, learn to ping me on my watch”",
   "u3.file": "watch_alert.py · proposed change",

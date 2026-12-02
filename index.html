@@ -480,38 +480,58 @@
 
 <style>
 .pj4{padding:16px 0 30px;container-type:size}
-.pj4-frame{position:absolute;top:18px;bottom:36px;left:50%;transform:translateX(-50%);aspect-ratio:var(--ar,1.342);border-radius:var(--rad,12px);background:#05080c;
+.brow .clip.pj4{aspect-ratio:1/1.15}
+/* el marco cabe por alto y por ancho; cada escena se acerca a su zona con texto hasta tamaño de lectura (lo calcula el script) */
+.pj4-frame{position:absolute;top:calc(50% - 30px);left:50%;transform:translate(-50%,-50%);aspect-ratio:var(--ar,1.342);
+  width:min(calc(100cqw - 32px),calc((100cqh - 96px) * var(--ar,1.342)));border-radius:var(--rad,12px);background:#05080c;
   border:1px solid rgba(246,243,255,.16);box-shadow:0 24px 70px -24px rgba(0,0,0,.85),0 0 60px -18px var(--a-line);
-  transition:aspect-ratio .9s cubic-bezier(.65,0,.35,1),border-radius .9s}
+  transition:width .9s cubic-bezier(.65,0,.35,1),aspect-ratio .9s cubic-bezier(.65,0,.35,1),border-radius .9s}
 .pj4-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.pj4-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.4s}
-.pj4-clip img.on{opacity:1;transform:none}
+.pj4-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s,transform 1.8s cubic-bezier(.65,0,.35,1)}
+.pj4-clip img.on{opacity:1}
 /* el móvil: margen de barra de estado para que el radio del marco no muerda la barra de arriba */
-.pj4-clip img:nth-child(3){top:18px;height:calc(100% - 18px)}
-.pj4-label{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.14em;
+.pj4-clip img:nth-child(1){object-position:left top}
+.pj4-clip img:nth-child(2){object-position:right top}
+.pj4-clip img:nth-child(3){top:18px;height:calc(100% - 18px);object-position:center 13%}
+.pj4-label{position:absolute;left:50%;bottom:-42px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--a);color:#1a0f0b;box-shadow:0 8px 24px -6px var(--a)}
 .pj4-dots{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);display:flex;gap:7px}
 .pj4-dots b{width:7px;height:7px;border-radius:50%;background:var(--gl);transition:.4s}
 .pj4-dots b.on{background:var(--a);width:20px;border-radius:4px}
 @media (min-width:861px){.brainbox.w6{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:center}
 .brainbox.w6 h3{grid-column:1}.brainbox.w6>p:not(.note){grid-column:1}.brainbox.w6 .note{grid-column:2;grid-row:1/span 2;margin:0;font-size:19px}}
-@media (max-width:860px){.clip.pj4{aspect-ratio:4/3}}
+@media (max-width:860px){.brow .clip.pj4{aspect-ratio:2/3}}
 </style>
 <script>
 // Fila 04 de Solo PACO: el marco pasa de ventana a widget y a móvil; cada idioma carga sus capturas.
 (function(){
   var st=document.querySelector('.pj4'); if(!st) return;
   var f=st.querySelector('.pj4-frame'), im=st.querySelectorAll('img'), d=st.querySelectorAll('.pj4-dots b'), lb=st.querySelector('.pj4-label'),
-      AR=[1.342,1.342,.45], RAD=['12px','12px','28px'], i=0;
+      MOB=matchMedia('(max-width:860px)').matches, AR=function(n){ var es=lang()==='es'; return (MOB?[es?.8:.87,.87,.74]:[es?.92:1,1,.9])[n]; }, RAD=['12px','12px','28px'], i=0, zt=0;
+  // texto de cuerpo de las capturas en px de imagen (2496 de ancho): cada escena se acerca hasta leerse a LEE px;
+  // la bienvenida encuadra justo la columna «Te necesita» (845 px de imagen), sin trozos de la de al lado
+  var TXT=30, IW=2496, IH=1860, LEE=12.5;
   function lang(){ return (document.documentElement.lang||'en').slice(0,2)==='es'?'es':'en'; }
-  function set(n){ i=n; f.style.setProperty('--ar',AR[n]); f.style.setProperty('--rad',RAD[n]);
-    im.forEach(function(e,k){e.classList.toggle('on',k===n)}); d.forEach(function(e,k){e.classList.toggle('on',k===n)});
-    var t=((window.PACO_I18N||{})[lang()]||{})['u4.l'+n]; if(t) lb.textContent=t; }
+  function zoom(n){ var e=im[n];
+    if(n===2){ // el GPS: el marco se ensancha hasta que su texto se lee y la captura baja despacio de la tarjeta del giro a la de llegada, sin recortar los lados
+      e.style.transform='none'; e.style.transition='opacity .6s'; e.style.objectPosition='50% 3%';
+      setTimeout(function(){ if(i!==2) return; e.style.transition='opacity .6s,object-position 3.6s ease-in-out'; e.style.objectPosition='50% 100%'; },400);
+      return; }
+    var s=Math.max(f.clientWidth/IW, f.clientHeight/IH), k=Math.min(3, Math.max(1, n===0 ? f.clientWidth/(845*s) : (MOB?1.24:1.61)*LEE/(TXT*s)));
+    e.style.transformOrigin=n===0?'0% 9%':(MOB?'100% 0%':'100% 9%');
+    e.style.transform=(n===1&&!MOB?'translate(-10px,12px) ':'')+'scale('+k.toFixed(3)+')';
+    e.style.clipPath=n===1&&!MOB?'inset(0 0.5% 0 0)':''; } // al centrar el widget, fuera el canto derecho de su ventana
+  function set(n){ i=n; f.style.setProperty('--ar',AR(n)); f.style.setProperty('--rad',RAD[n]);
+    im.forEach(function(e,k){e.classList.toggle('on',k===n); if(k!==n){ e.style.transform='none'; e.style.transition=''; e.style.transformOrigin=''; e.style.objectPosition=''; e.style.clipPath=''; }});
+    d.forEach(function(e,k){e.classList.toggle('on',k===n)});
+    var t=((window.PACO_I18N||{})[lang()]||{})['u4.l'+n]; if(t) lb.textContent=t;
+    clearTimeout(zt); zt=setTimeout(function(){ zoom(n) },1300); }
   document.addEventListener('DOMContentLoaded',function(){
     var sfx=lang()==='es'?'_es':'';
     im.forEach(function(e){ e.src='assets/proyector/'+e.getAttribute('data-pj')+sfx+'.webp'; });
+    set(0);
   });
-  setInterval(function(){ set((i+1)%3) },3600);
+  setInterval(function(){ set((i+1)%3) },6500);
 })();
 </script>
 <section id="features"><div class="wrap">

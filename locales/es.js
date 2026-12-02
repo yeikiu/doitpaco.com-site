@@ -60,7 +60,7 @@ window.PACO_I18N.es = {
   "u4.try": "«Paco, ponme la ruta en el proyector»",
   "u4.l0": "08:47 · Al volver",
   "u4.l1": "11:20 · Agentes en vivo",
-  "u4.l2": "18:31 · GPS manos libres",
+  "u4.l2": "18:47 · GPS manos libres",
   "u3.try": "«Paco, aprende a avisarme en el reloj»",
   "u3.file": "aviso_reloj.py · cambio propuesto",
   "u3.ok": "Lo apruebas tú",
